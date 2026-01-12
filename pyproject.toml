@@ -1,0 +1,58 @@
+[build-system]
+requires = ["setuptools>=42", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "maniac-compress"
+version = "0.1.0"
+description = "Modal-native LLM compression library - Maniac implementation of fmchisel"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "torch>=2.6.0,<2.8.0",
+    "transformers>=4.48.0,<5.0.0",
+    "datasets>=4.0.0,<5.0.0",
+    "accelerate>=0.30.0",
+    "pydantic>=2.0.0",
+    "loguru",
+]
+
+[project.optional-dependencies]
+oneshot = [
+    "llmcompressor==0.5.1",
+    "compressed-tensors",
+]
+distill = [
+    "lightning>=2.3.2,<3.0.0",
+    "liger-kernel>=0.5.0,<1.0.0",
+    "peft>=0.13.0",
+    "trl>=0.12.0",
+    "bitsandbytes",
+]
+modal = ["modal"]
+all = [
+    "maniac-compress[oneshot]",
+    "maniac-compress[distill]",
+    "maniac-compress[modal]",
+]
+dev = [
+    "maniac-compress[all]",
+    "pytest",
+    "pytest-asyncio",
+    "black",
+    "isort",
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["chisel*", "modal_ops*", "workflows*"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+asyncio_mode = "auto"
+
+[tool.black]
+line-length = 120
+
+[tool.isort]
+profile = "black"
